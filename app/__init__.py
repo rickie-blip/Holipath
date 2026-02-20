@@ -21,9 +21,13 @@ def create_app():
     # Core security and data config.
     app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-secret-change-me")
     app.config["JWT_SECRET_KEY"] = os.getenv("JWT_SECRET_KEY", "jwt-dev-secret-change-me")
-    app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
-        "DATABASE_URL", "postgresql+psycopg://postgres:postgres@localhost:5432/holipath"
-    )
+    database_url = os.getenv("DATABASE_URL")
+    using_sqlite_fallback = False
+    if not database_url:
+        # Development fallback so the app can run without PostgreSQL setup.
+        database_url = "sqlite:///holipath_dev.db"
+        using_sqlite_fallback = True
+    app.config["SQLALCHEMY_DATABASE_URI"] = database_url
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
     # Mail settings for reset and reminder emails.
@@ -61,6 +65,11 @@ def create_app():
     app.register_blueprint(goals_bp)
     app.register_blueprint(queries_bp)
     app.register_blueprint(notifications_bp)
+
+    # Convenience for local development: ensure SQLite fallback has tables.
+    if using_sqlite_fallback:
+        with app.app_context():
+            db.create_all()
 
     @app.after_request
     def attach_csrf_cookie(response):
