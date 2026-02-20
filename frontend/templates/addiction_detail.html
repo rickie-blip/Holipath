@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% set page_id = "addiction-detail" %}
+{% block content %}
+<input type="hidden" id="addictionId" value="{{ addiction_id }}">
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Addiction Detail</h1>
+  <a class="btn btn-outline-secondary" href="/dashboard">Back</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h5">Streak Overview</h2>
+        <canvas id="streakChart" height="180"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h5">Log Relapse</h2>
+        <form id="relapseForm" class="row g-3">
+          <div class="col-12">
+            <input class="form-control" name="trigger" placeholder="Trigger" required>
+          </div>
+          <div class="col-md-6">
+            <input class="form-control" name="date" type="date">
+          </div>
+          <div class="col-12">
+            <textarea class="form-control" name="notes" rows="2" placeholder="Notes"></textarea>
+          </div>
+          <div class="col-12 d-grid">
+            <button class="btn btn-danger" type="submit">Save Relapse</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm mt-4">
+  <div class="card-body">
+    <h2 class="h5">Relapse History</h2>
+    <div id="relapseList"></div>
+  </div>
+</div>
+{% endblock %}

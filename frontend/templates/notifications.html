@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% set page_id = "notifications" %}
+{% block content %}
+<h1 class="h3 mb-3">Notifications</h1>
+
+<div class="card mb-4 shadow-sm">
+  <div class="card-body">
+    <form id="notificationForm" class="row g-3">
+      <div class="col-md-4">
+        <input class="form-control" name="title" placeholder="Title" required>
+      </div>
+      <div class="col-md-3">
+        <select class="form-select" name="kind">
+          <option value="reminder">Reminder</option>
+          <option value="motivation">Motivation</option>
+        </select>
+      </div>
+      <div class="col-md-5">
+        <input class="form-control" name="send_at" type="datetime-local">
+      </div>
+      <div class="col-12">
+        <textarea class="form-control" name="message" rows="2" placeholder="Message" required></textarea>
+      </div>
+      <div class="col-12 d-grid">
+        <button class="btn btn-primary" type="submit">Create Notification</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="mb-3">
+  <button id="sendRemindersBtn" class="btn btn-outline-primary" type="button">Send Reminder Emails</button>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h5">Notification Feed</h2>
+    <div id="notificationsList"></div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% set page_id = "dashboard" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Recovery Dashboard</h1>
+</div>
+
+<div class="card mb-4 shadow-sm">
+  <div class="card-body">
+    <h2 class="h5">Track a New Addiction</h2>
+    <form id="addictionForm" class="row g-3">
+      <div class="col-md-4">
+        <input class="form-control" name="name" placeholder="Addiction name" required>
+      </div>
+      <div class="col-md-3">
+        <input class="form-control" name="start_date" type="date" required>
+      </div>
+      <div class="col-md-3">
+        <input class="form-control" name="last_relapse" type="date">
+      </div>
+      <div class="col-md-2 d-grid">
+        <button class="btn btn-primary" type="submit">Add</button>
+      </div>
+      <div class="col-12">
+        <textarea class="form-control" name="description" rows="2" placeholder="Optional notes"></textarea>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h5">All Addictions</h2>
+    <div class="table-responsive">
+      <table class="table align-middle" id="addictionsTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Start</th>
+            <th>Last Relapse</th>
+            <th>Streak (days)</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

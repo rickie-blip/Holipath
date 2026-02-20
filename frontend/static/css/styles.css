@@ -1,0 +1,17 @@
+:root {
+  --holi-primary: #0d6efd;
+  --holi-bg: #f4f7fb;
+}
+
+body {
+  background-color: var(--holi-bg);
+}
+
+.card {
+  border: 0;
+}
+
+.table th,
+.table td {
+  vertical-align: middle;
+}

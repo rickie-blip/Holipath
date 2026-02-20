@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% set page_id = "guidance" %}
+{% block content %}
+<h1 class="h3 mb-3">AI/Web Guidance</h1>
+
+<div class="card mb-4 shadow-sm">
+  <div class="card-body">
+    <form id="guidanceForm" class="row g-3">
+      <div class="col-12">
+        <textarea class="form-control" name="question" rows="3" placeholder="Ask a recovery question..." required></textarea>
+      </div>
+      <div class="col-12 d-grid">
+        <button class="btn btn-primary" type="submit">Get Guidance</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h5">Previous Guidance</h2>
+    <div id="guidanceList"></div>
+  </div>
+</div>
+{% endblock %}

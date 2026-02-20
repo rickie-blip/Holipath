@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% set page_id = "goals" %}
+{% block content %}
+<h1 class="h3 mb-3">Goals & Milestones</h1>
+
+<div class="card mb-4 shadow-sm">
+  <div class="card-body">
+    <form id="goalForm" class="row g-3">
+      <div class="col-md-4">
+        <select class="form-select" id="goalAddictionSelect" name="addiction_id" required></select>
+      </div>
+      <div class="col-md-4">
+        <input class="form-control" name="title" placeholder="Goal title" required>
+      </div>
+      <div class="col-md-2">
+        <input class="form-control" type="date" name="target_date">
+      </div>
+      <div class="col-md-2 form-check mt-2">
+        <input class="form-check-input" type="checkbox" name="is_milestone" id="isMilestone">
+        <label class="form-check-label" for="isMilestone">Milestone</label>
+      </div>
+      <div class="col-12">
+        <textarea class="form-control" name="notes" rows="2" placeholder="Notes"></textarea>
+      </div>
+      <div class="col-12 d-grid">
+        <button class="btn btn-primary" type="submit">Save Goal</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h5">Goal List</h2>
+    <div id="goalsList"></div>
+  </div>
+</div>
+{% endblock %}

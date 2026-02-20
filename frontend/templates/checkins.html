@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% set page_id = "checkins" %}
+{% block content %}
+<h1 class="h3 mb-3">Daily Check-Ins</h1>
+
+<div class="card mb-4 shadow-sm">
+  <div class="card-body">
+    <form id="checkinForm" class="row g-3">
+      <div class="col-md-4">
+        <select class="form-select" name="addiction_id" id="checkinAddictionSelect" required></select>
+      </div>
+      <div class="col-md-2">
+        <input class="form-control" type="number" min="1" max="10" name="mood" placeholder="Mood" required>
+      </div>
+      <div class="col-md-2">
+        <input class="form-control" type="number" min="1" max="10" name="cravings" placeholder="Cravings" required>
+      </div>
+      <div class="col-md-4">
+        <input class="form-control" type="date" name="date">
+      </div>
+      <div class="col-12">
+        <textarea class="form-control" name="journal_text" rows="2" placeholder="Journal"></textarea>
+      </div>
+      <div class="col-12 d-grid">
+        <button class="btn btn-primary" type="submit">Save Check-In</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h5">Recent Check-Ins</h2>
+    <div id="checkinsList"></div>
+  </div>
+</div>
+{% endblock %}
